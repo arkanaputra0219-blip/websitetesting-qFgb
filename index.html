@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>D4 BRAZIL — PAIRING SPAM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ========== RESET FULL SCREEN ========== */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html,body { width:100%; height:100%; overflow:hidden; font-family:'Segoe UI',sans-serif; background:#0a0c12; color:#e8edf5; }
+        .fullscreen { width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; position:relative; background:radial-gradient(ellipse at center,#0d1420 0%,#05070c 100%); }
+        .fullscreen::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; padding:3px; background:conic-gradient(from 0deg,#00ff88,#ffd700,#ff00cc,#00ff88); background-size:300% 300%; -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; z-index:999; animation:rotateBorder 6s linear infinite; border-radius:28px; }
+        @keyframes rotateBorder { 0%{background-position:0% 50%;} 100%{background-position:300% 50%;} }
+        .glow-orb { position:absolute; width:50vw; height:50vw; max-width:600px; max-height:600px; background:radial-gradient(circle,rgba(0,255,136,0.05),transparent 70%); border-radius:50%; top:-20%; right:-10%; z-index:0; animation:pulseGlow 6s ease-in-out infinite alternate; }
+        .glow-orb-bottom { position:absolute; width:40vw; height:40vw; max-width:500px; max-height:500px; background:radial-gradient(circle,rgba(255,215,0,0.05),transparent 70%); border-radius:50%; bottom:-15%; left:-10%; z-index:0; animation:pulseGlow 8s ease-in-out infinite alternate-reverse; }
+        @keyframes pulseGlow { 0%{transform:scale(1);opacity:0.5;} 100%{transform:scale(1.3);opacity:1;} }
+        .card { width:100%; max-width:1100px; max-height:92vh; background:rgba(10,14,26,0.88); backdrop-filter:blur(16px); border-radius:28px; padding:16px 20px 12px; border:1px solid rgba(0,255,136,0.08); box-shadow:0 30px 80px -15px rgba(0,0,0,0.9),0 0 40px rgba(0,255,136,0.03); position:relative; z-index:1; overflow-y:auto; display:flex; flex-direction:column; }
+        .card::-webkit-scrollbar { width:4px; }
+        .card::-webkit-scrollbar-track { background:transparent; }
+        .card::-webkit-scrollbar-thumb { background:#00ff88; border-radius:10px; }
+
+        .running-text { position:fixed; top:0; left:0; width:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(6px); padding:6px 0; z-index:1000; border-bottom:2px solid rgba(0,255,136,0.3); overflow:hidden; white-space:nowrap; }
+        .running-text .track { display:inline-block; animation:scrollMarquee 25s linear infinite; font-size:14px; font-weight:700; background:linear-gradient(90deg,#00ff88,#ffd700,#ff00cc,#00ff88); background-size:300% 100%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:scrollMarquee 25s linear infinite, shimmerText 4s ease-in-out infinite; }
+        .running-text .track span { margin:0 40px; }
+        @keyframes scrollMarquee { 0%{transform:translateX(100vw);} 100%{transform:translateX(-100%);} }
+        @keyframes shimmerText { 0%,100%{background-position:0% 50%;} 50%{background-position:100% 50%;} }
+
+        .welcome-section { text-align:center; margin-bottom:4px; padding-bottom:4px; border-bottom:1px solid rgba(0,255,136,0.06); }
+        .welcome-section .flag { font-size:22px; display:block; margin-bottom:2px; }
+        .welcome-section h1 { font-size:22px; font-weight:900; background:linear-gradient(to right,#00ff88,#ffd700,#ff00cc,#00ff88); background-size:300% 100%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:shimmerText 4s ease-in-out infinite; letter-spacing:2px; }
+        .welcome-section .sub-welcome { color:#8a9bb5; font-size:10px; letter-spacing:2px; text-transform:uppercase; font-weight:300; }
+
+        .avatar-wrapper { display:flex; justify-content:center; align-items:center; margin:2px 0 4px; position:relative; }
+        .neon-ring { position:absolute; width:70px; height:70px; border-radius:50%; border:3px solid transparent; border-top:3px solid #00ff88; border-right:3px solid #ffd700; border-bottom:3px solid #ff00cc; border-left:3px solid #00ff88; animation:spinRing 3s linear infinite; box-shadow:0 0 30px rgba(0,255,136,0.2),0 0 60px rgba(255,215,0,0.1); }
+        @keyframes spinRing { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
+        .avatar-img { width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid rgba(0,255,136,0.15); z-index:2; background:#141a2a; box-shadow:0 0 30px rgba(0,255,136,0.1); }
+        .avatar-img img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
+        .avatar-icon { width:100%; height:100%; border-radius:50%; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#0d1420,#1a2233); font-size:24px; color:#ffd700; }
+
+        .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; }
+        .logo-text { display:flex; align-items:center; gap:6px; }
+        .logo-text i { font-size:16px; color:#00ff88; filter:drop-shadow(0 0 10px rgba(0,255,136,0.3)); }
+        .logo-text h2 { font-size:14px; font-weight:800; background:linear-gradient(to right,#00ff88,#ffd700); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .dana-badge { display:flex; align-items:center; gap:4px; background:rgba(0,255,136,0.06); border:1px solid rgba(0,255,136,0.12); border-radius:60px; padding:2px 8px; }
+        .dana-badge i { font-size:12px; color:#00cc88; }
+        .dana-badge span { font-weight:700; font-size:10px; color:#e8edf5; }
+        .dana-badge .copy-btn { background:rgba(255,255,255,0.06); border:none; color:#8a9bb5; padding:1px 6px; border-radius:30px; cursor:pointer; font-size:8px; transition:0.3s; }
+        .dana-badge .copy-btn:hover { background:rgba(255,255,255,0.12); color:#fff; }
+
+        .tab-nav { display:flex; gap:4px; margin:4px 0 6px; flex-wrap:wrap; justify-content:center; }
+        .tab-btn { padding:4px 12px; border-radius:30px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.03); color:#8a9bb5; font-size:10px; font-weight:600; cursor:pointer; transition:0.3s; }
+        .tab-btn:hover,.tab-btn.active { border-color:#00ff88; color:#e8edf5; background:rgba(0,255,136,0.06); }
+        .tab-content { display:none; animation:fadeIn 0.3s ease; }
+        .tab-content.active { display:block; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
+
+        .products-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:4px 0 4px; }
+        .product-card { background:rgba(255,255,255,0.02); border-radius:10px; padding:8px 6px; text-align:center; border:1px solid rgba(255,255,255,0.04); transition:all 0.3s; cursor:pointer; }
+        .product-card:hover { transform:translateY(-2px); border-color:rgba(0,255,136,0.2); background:rgba(0,255,136,0.03); box-shadow:0 10px 30px -10px rgba(0,255,136,0.06); }
+        .product-card i { font-size:18px; margin-bottom:2px; display:block; }
+        .product-card h4 { font-size:10px; color:#e8edf5; font-weight:700; }
+        .product-card .price { font-size:9px; color:#00ff88; font-weight:700; margin-top:2px; background:rgba(0,255,136,0.06); padding:0 6px; border-radius:20px; display:inline-block; }
+        .icon-sewa { color:#ff6b6b; } .icon-murban { color:#ffd93d; } .icon-ban { color:#6bcbff; } .icon-wa { color:#25D366; } .icon-nokos { color:#ff6bff; } .icon-bug { color:#00ff88; }
+
+        .tools-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:4px 0 4px; }
+        .tool-card { background:rgba(255,255,255,0.02); border-radius:10px; padding:10px 8px; text-align:center; border:1px solid rgba(255,255,255,0.04); transition:all 0.3s; }
+        .tool-card:hover { transform:translateY(-2px); border-color:rgba(255,159,67,0.2); background:rgba(255,159,67,0.03); }
+        .tool-card i { font-size:20px; margin-bottom:3px; display:block; color:#ff9f43; }
+        .tool-card h4 { font-size:11px; color:#e8edf5; font-weight:600; }
+        .tool-card .desc { font-size:8px; color:#8a9bb5; }
+        .tool-input { margin-top:4px; display:flex; gap:4px; flex-wrap:wrap; justify-content:center; }
+        .tool-input input { flex:1; min-width:80px; padding:4px 8px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.06); border-radius:6px; color:#e8edf5; font-size:10px; outline:none; height:26px; }
+        .tool-input input:focus { border-color:#ff9f43; }
+        .tool-input button { padding:4px 10px; border:none; border-radius:6px; color:#fff; font-weight:600; font-size:10px; cursor:pointer; transition:0.3s; height:26px; }
+        .tool-input button:hover { transform:scale(1.02); }
+        .tool-result { font-size:9px; color:#8a9bb5; margin-top:3px; word-break:break-all; max-height:70px; overflow-y:auto; }
+        .tool-card.pairing-card { grid-column:span 3; border-color:rgba(0,255,136,0.15); background:rgba(0,255,136,0.03); }
+        .tool-card.pairing-card:hover { border-color:rgba(0,255,136,0.4); background:rgba(0,255,136,0.06); }
+        .tool-card.pairing-card i { color:#00ff88; }
+        .tool-card.pairing-card h4 { color:#00ff88; }
+
+        .games-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:4px 0 4px; }
+        .game-card { background:rgba(255,255,255,0.02); border-radius:10px; padding:10px 8px; text-align:center; border:1px solid rgba(255,255,255,0.04); transition:all 0.3s; cursor:pointer; }
+        .game-card:hover { transform:translateY(-2px) scale(1.02); border-color:rgba(255,215,0,0.4); background:rgba(255,215,0,0.06); box-shadow:0 0 30px rgba(255,215,0,0.05); }
+        .game-card i { font-size:28px; margin-bottom:4px; display:block; color:#ffd700; }
+        .game-card h4 { font-size:11px; color:#e8edf5; font-weight:700; }
+        .game-card .desc { font-size:8px; color:#8a9bb5; }
+        .game-container { background:rgba(255,255,255,0.02); border-radius:10px; padding:12px; text-align:center; border:1px solid rgba(255,215,0,0.08); margin-top:4px; min-height:100px; }
+        .game-container .score { font-size:20px; font-weight:700; color:#ffd700; margin:3px 0; }
+        .game-container .btn-game { padding:4px 16px; border:none; border-radius:30px; font-weight:700; font-size:11px; cursor:pointer; transition:0.3s; margin:2px; }
+        .btn-click { background:linear-gradient(135deg,#00ff88,#00cc77); color:#0a0c12; }
+        .btn-click:hover { transform:scale(1.05); box-shadow:0 8px 25px -5px rgba(0,255,136,0.3); }
+        .btn-reset { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:#8a9bb5; }
+        .btn-reset:hover { background:rgba(255,255,255,0.1); color:#fff; }
+        .btn-gamble { background:linear-gradient(135deg,#ffd700,#ff8c00); color:#0a0c12; }
+        .btn-gamble:hover { transform:scale(1.05); box-shadow:0 8px 25px -5px rgba(255,215,0,0.3); }
+
+        .confirm-section { display:grid; grid-template-columns:2fr 1fr; gap:8px; background:rgba(255,255,255,0.01); border-radius:10px; padding:6px 10px; border:1px solid rgba(0,255,136,0.04); margin:2px 0 4px; }
+        .confirm-left h3 { font-size:11px; color:#e8edf5; font-weight:600; }
+        .confirm-left .sub { color:#8a9bb5; font-size:8px; margin-bottom:3px; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:4px; }
+        .form-group { display:flex; flex-direction:column; gap:2px; }
+        .form-group label { color:#8a9bb5; font-size:7px; font-weight:500; text-transform:uppercase; letter-spacing:0.3px; }
+        .form-group input,.form-group select { padding:3px 6px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:6px; color:#e8edf5; font-size:9px; outline:none; transition:0.3s; height:24px; }
+        .form-group input:focus,.form-group select:focus { border-color:#00ff88; box-shadow:0 0 0 3px rgba(0,255,136,0.06); }
+        .form-group select option { background:#1a1f2e; }
+        .confirm-right { display:flex; flex-direction:column; justify-content:center; gap:4px; }
+        .btn-confirm { background:linear-gradient(135deg,#00cc77,#008855); border:none; color:#fff; padding:4px 8px; border-radius:60px; font-weight:700; font-size:10px; cursor:pointer; transition:0.3s; height:24px; width:100%; }
+        .btn-confirm:hover { transform:scale(1.02); box-shadow:0 8px 25px -5px rgba(0,204,119,0.3); }
+        .btn-cs { display:flex; align-items:center; justify-content:center; gap:4px; background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; padding:4px 8px; border-radius:60px; font-size:10px; font-weight:700; text-decoration:none; transition:all 0.3s; border:none; height:24px; width:100%; }
+        .btn-cs:hover { transform:scale(1.02); box-shadow:0 8px 25px -5px rgba(37,211,102,0.3); }
+        .btn-cs i { font-size:11px; }
+        .footer { display:flex; justify-content:space-between; color:#5a6a82; font-size:8px; border-top:1px solid rgba(0,255,136,0.04); padding-top:3px; margin-top:3px; }
+        .footer .brazil { color:#00ff88; }
+        .music-toggle { position:fixed; bottom:12px; right:12px; z-index:1000; background:rgba(0,255,136,0.08); border:1px solid rgba(0,255,136,0.15); border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; color:#00ff88; font-size:14px; cursor:pointer; transition:0.3s; backdrop-filter:blur(8px); }
+        .music-toggle:hover { background:rgba(0,255,136,0.15); transform:scale(1.05); }
+        @media (max-width:768px){ .card{ padding:10px; max-height:96vh; } .products-grid,.tools-grid,.games-grid{ grid-template-columns:1fr 1fr; } .tool-card.pairing-card{ grid-column:span 2; } .form-row{ grid-template-columns:1fr; } .confirm-section{ grid-template-columns:1fr; } .welcome-section h1{ font-size:18px; } .avatar-img{ width:44px; height:44px; } .neon-ring{ width:56px; height:56px; } .tab-btn{ font-size:9px; padding:3px 8px; } .running-text .track{ font-size:11px; } }
+        @media (max-width:480px){ .fullscreen{ padding:4px; padding-top:44px; } .card{ padding:6px 4px; border-radius:12px; max-height:98vh; } .products-grid,.tools-grid,.games-grid{ grid-template-columns:1fr 1fr; gap:3px; } .tool-card.pairing-card{ grid-column:span 2; } .product-card{ padding:4px 3px; } .product-card i{ font-size:14px; } .product-card h4{ font-size:8px; } .product-card .price{ font-size:7px; padding:0 4px; } .welcome-section h1{ font-size:14px; } .welcome-section .sub-welcome{ font-size:7px; } .tab-btn{ font-size:7px; padding:2px 6px; } .avatar-img{ width:36px; height:36px; } .neon-ring{ width:46px; height:46px; border-width:2px; } .dana-badge span{ font-size:8px; } .confirm-right{ flex-direction:row; gap:4px; } .btn-confirm,.btn-cs{ font-size:8px; height:22px; padding:3px 6px; } .fullscreen::before{ padding:2px; border-radius:10px; } .music-toggle{ width:24px; height:24px; font-size:10px; bottom:4px; right:4px; } .logo-text h2{ font-size:10px; } .logo-text i{ font-size:12px; } .tool-card{ padding:6px 4px; } .tool-card i{ font-size:16px; } .tool-card h4{ font-size:9px; } .tool-input input{ font-size:8px; height:22px; min-width:50px; } .tool-input button{ font-size:8px; height:22px; padding:3px 6px; } .running-text .track{ font-size:9px; } }
+    </style>
+</head>
+<body>
+
+    <!-- RUNNING TEXT -->
+    <div class="running-text">
+        <div class="track">
+            <span>🔥 SELAMAT DATANG DI D4 BRAZIL — PAIRING SPAM EDITION</span>
+            <span>⚡ JASA EXPLOIT · TOOLS · GAME</span>
+            <span>🇧🇷 PAIRING CODE UNLIMITED</span>
+            <span>💀 SPAM REAL — WORK</span>
+        </div>
+    </div>
+
+    <div class="fullscreen">
+        <div class="glow-orb"></div>
+        <div class="glow-orb-bottom"></div>
+
+        <div class="card">
+            <!-- WELCOME -->
+            <div class="welcome-section">
+                <span class="flag">🇧🇷</span>
+                <h1>D4 BRAZIL</h1>
+                <p class="sub-welcome"><i class="fas fa-skull"></i> JASA EXPLOIT · TOOLS · GAME <i class="fas fa-skull"></i></p>
+            </div>
+
+            <!-- AVATAR -->
+            <div class="avatar-wrapper">
+                <div class="neon-ring"></div>
+                <div class="avatar-img" id="avatarContainer">
+                    <img src="https://i.imgur.com/4zKqH8R.png" alt="Bjorka" onerror="fallbackAvatar()" />
+                </div>
+            </div>
+
+            <!-- HEADER -->
+            <div class="header">
+                <div class="logo-text">
+                    <i class="fas fa-skull"></i>
+                    <h2>Murnan · Nokos · Bug</h2>
+                </div>
+                <div class="dana-badge">
+                    <i class="fas fa-circle-dollar-to-slot"></i>
+                    <span>088803536269</span>
+                    <button class="copy-btn" onclick="copyDana()"><i class="far fa-copy"></i></button>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="produk">🛒 Produk</button>
+                <button class="tab-btn" data-tab="tools">🛠️ Tools</button>
+                <button class="tab-btn" data-tab="game">🎮 Game</button>
+            </div>
+
+            <!-- ========== TAB PRODUK ========== -->
+            <div class="tab-content active" id="tab-produk">
+                <div class="products-grid">
+                    <div class="product-card" onclick="selectProduct('Sewa bot', 10000)"><i class="fas fa-robot icon-sewa"></i><h4>🔥 Sewa bot</h4><span class="price">Rp 10.000</span></div>
+                    <div class="product-card" onclick="selectProduct('Murban tele', 20000)"><i class="fas fa-phone icon-murban"></i><h4>☠️ Murban tele</h4><span class="price">Rp 20.000</span></div>
+                    <div class="product-card" onclick="selectProduct('Jasa Ban', 20000)"><i class="fas fa-shield-halved icon-ban"></i><h4>🐛 Jasa Ban</h4><span class="price">Rp 20.000</span></div>
+                    <div class="product-card" onclick="selectProduct('Murban wa', 15000)"><i class="fas fa-whatsapp icon-wa"></i><h4>👑 Murban wa</h4><span class="price">Rp 15.000</span></div>
+                    <div class="product-card" onclick="selectProduct('Nokos Premium', 7000)"><i class="fas fa-ghost icon-nokos"></i><h4>👻 Nokos Premium</h4><span class="price">Rp 7.000</span></div>
+                    <div class="product-card" onclick="selectProduct('JASA BUG WA', 5000)"><i class="fas fa-bug icon-bug"></i><h4>💻 Bug Pro</h4><span class="price">Rp 12.000</span></div>
+                </div>
+            </div>
+
+            <!-- ========== TAB TOOLS ========== -->
+            <div class="tab-content" id="tab-tools">
+                <div class="tools-grid">
+                    <!-- Pairing Code Spam Card (Full Width) -->
+                    <div class="tool-card pairing-card">
+                        <i class="fas fa-link"></i>
+                        <h4>🔗 Spam Pairing Code UNLIMITED</h4>
+                        <p class="desc">Kirim pairing code WhatsApp ke target secara terus-menerus</p>
+                        <div class="tool-input" style="flex-wrap:wrap; justify-content:center;">
+                            <input type="text" id="pairingTarget" placeholder="6281234567890" style="max-width:160px;" />
+                            <button onclick="startPairingSpam()" style="background:linear-gradient(135deg,#00cc77,#008855);">
+                                <i class="fas fa-play"></i> START
+                            </button>
+                            <button onclick="stopPairingSpam()" style="background:linear-gradient(135deg,#ff3b3b,#cc0000);">
+                                <i class="fas fa-stop"></i> STOP
+                            </button>
+                        </div>
+                        <div class="tool-result" id="pairingResult" style="font-size:10px; color:#00ff88; max-height:70px;"></div>
+                    </div>
+
+                    <!-- TikTok Downloader (placeholder) -->
+                    <div class="tool-card">
+                        <i class="fab fa-tiktok"></i>
+                        <h4>TikTok Downloader</h4>
+                        <p class="desc">Download video tanpa watermark</p>
+                        <div class="tool-input">
+                            <input type="text" placeholder="Link..." id="ttInput" />
+                            <button onclick="alert('Fitur ini akan segera aktif')">Download</button>
+                        </div>
+                        <div class="tool-result" id="ttResult"></div>
+                    </div>
+
+                    <!-- Instagram Downloader (placeholder) -->
+                    <div class="tool-card">
+                        <i class="fab fa-instagram"></i>
+                        <h4>Instagram Downloader</h4>
+                        <p class="desc">Download reels & foto</p>
+                        <div class="tool-input">
+                            <input type="text" placeholder="Link..." id="igInput" />
+                            <button onclick="alert('Fitur ini akan segera aktif')">Download</button>
+                        </div>
+                        <div class="tool-result" id="igResult"></div>
+                    </div>
+
+                    <!-- YouTube Music (placeholder) -->
+                    <div class="tool-card">
+                        <i class="fas fa-music"></i>
+                        <h4>YouTube Music</h4>
+                        <p class="desc">Streaming lagu gratis</p>
+                        <div class="tool-input">
+                            <input type="text" placeholder="Cari lagu..." id="ytInput" />
+                            <button onclick="alert('Fitur ini akan segera aktif')">Cari</button>
+                        </div>
+                        <div class="tool-result" id="ytResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== TAB GAME ========== -->
+            <div class="tab-content" id="tab-game">
+                <div class="games-grid">
+                    <div class="game-card" onclick="selectGame('clicker')"><i class="fas fa-mouse-pointer"></i><h4>🎯 Clicker</h4><p class="desc">Klik sebanyak mungkin</p></div>
+                    <div class="game-card" onclick="selectGame('slot')"><i class="fas fa-slot-machine"></i><h4>🎰 Slot</h4><p class="desc">Jackpot!</p></div>
+                    <div class="game-card" onclick="selectGame('dice')"><i class="fas fa-dice"></i><h4>🎲 Dadu</h4><p class="desc">Tebak angka</p></div>
+                </div>
+                <div class="game-container" id="gameContainer">
+                    <div id="game-clicker">
+                        <h4 style="color:#ffd700;">🎯 Clicker Game</h4>
+                        <div class="score" id="scoreDisplay">0</div>
+                        <button class="btn-game btn-click" onclick="clickGame()">👆 Klik</button>
+                        <button class="btn-game btn-reset" onclick="resetGame()">↺ Reset</button>
+                        <p style="font-size:8px;color:#8a9bb5;margin-top:3px;">High Score: <span id="highScore">0</span></p>
+                    </div>
+                    <div id="game-slot" style="display:none;">
+                        <h4 style="color:#ffd700;">🎰 Slot Machine</h4>
+                        <div style="font-size:32px;letter-spacing:8px;margin:4px 0;" id="slot-reels">🍒 🍋 🍊</div>
+                        <div><span style="color:#8a9bb5;">Saldo: </span><span id="slot-balance" style="color:#ffd700;">1000</span></div>
+                        <button class="btn-game btn-gamble" onclick="spinSlot()">🎰 PUTAR</button>
+                        <p id="slot-status" style="font-size:10px;color:#8a9bb5;"></p>
+                    </div>
+                    <div id="game-dice" style="display:none;">
+                        <h4 style="color:#ffd700;">🎲 Dadu</h4>
+                        <div style="font-size:48px;margin:4px 0;" id="dice-result">🎲</div>
+                        <div><span style="color:#8a9bb5;">Saldo: </span><span id="dice-balance" style="color:#ffd700;">500</span></div>
+                        <button class="btn-game btn-gamble" onclick="rollDice()">🎲 LEMPAR</button>
+                        <p id="dice-status" style="font-size:10px;color:#8a9bb5;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== KONFIRMASI ========== -->
+            <div class="confirm-section">
+                <div class="confirm-left">
+                    <h3><i class="fas fa-check-circle"></i> Konfirmasi Transfer</h3>
+                    <p class="sub">Isi data untuk konfirmasi pembayaran</p>
+                    <div class="form-row">
+                        <div class="form-group"><label>Nama</label><input type="text" id="nama" placeholder="Nama" /></div>
+                        <div class="form-group"><label>No. WA</label><input type="text" id="nohp" placeholder="628..." /></div>
+                        <div class="form-group"><label>Jumlah</label><input type="number" id="jumlah" placeholder="10000" min="1" /></div>
+                    </div>
+                    <div class="form-row" style="margin-top:2px;">
+                        <div class="form-group" style="grid-column:1/3;">
+                            <label>Produk</label>
+                            <select id="produk">
+                                <option value="">— Pilih Produk —</option>
+                                <option value="Sewa bot (Rp 10.000)">🔥 Sewa bot (Rp 10.000)</option>
+                                <option value="Murban tele (Rp 20.000)">☠️ Murban tele (Rp 20.000)</option>
+                                <option value="Jasa Ban (Rp 20.000)">🐛 Jasa Ban (Rp 20.000)</option>
+                                <option value="Murban wa (Rp 15.000)">👑 Murban wa (Rp 15.000)</option>
+                                <option value="Nokos Premium (Rp 7.000)">👻 Nokos Premium (Rp 7.000)</option>
+                                <option value="JASA BUG WA (Rp 5.000)">💻 Bug Pro (Rp 12.000)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="confirm-right">
+                    <button class="btn-confirm" onclick="confirmOrder()"><i class="fab fa-whatsapp"></i> Kirim</button>
+                    <a href="https://wa.me/6281234567890?text=Halo%20saya%20tertarik%20D4%20BRAZIL" class="btn-cs" target="_blank"><i class="fab fa-whatsapp"></i> CS</a>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer">
+                <span>© 2025 <span class="brazil">D4 BRAZIL</span> — PAIRING EDITION</span>
+                <span><i class="fas fa-shield-alt" style="color:#00ff88;"></i> Aman <span style="margin:0 4px;opacity:0.2;">|</span> <i class="fas fa-bolt" style="color:#ffd700;"></i> Cepat</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MUSIC TOGGLE -->
+    <div class="music-toggle" id="musicToggle" onclick="toggleMusic()">
+        <i class="fas fa-music" id="musicIcon"></i>
+    </div>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+        // ================================================================
+        // FALLBACK AVATAR
+        // ================================================================
+        function fallbackAvatar() {
+            document.getElementById('avatarContainer').innerHTML =
+                '<div class="avatar-icon"><i class="fas fa-user-secret"></i></div>';
+        }
+
+        // ================================================================
+        // TAB SYSTEM
+        // ================================================================
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+            });
+        });
+
+        // ================================================================
+        // MUSIC
+        // ================================================================
+        const audio = document.getElementById('bgMusic');
+        let musicPlaying = false;
+        document.addEventListener('click', function firstClick() {
+            if (!musicPlaying) {
+                audio.play().then(() => { musicPlaying = true;
+                    document.getElementById('musicIcon').className = 'fas fa-volume-up'; }).catch(() => {});
+            }
+            document.removeEventListener('click', firstClick);
+        }, { once: true });
+        window.addEventListener('load', function() {
+            audio.play().then(() => { musicPlaying = true;
+                document.getElementById('musicIcon').className = 'fas fa-volume-up'; }).catch(() => {});
+        });
+
+        function toggleMusic() {
+            if (musicPlaying) { audio.pause();
+                musicPlaying = false;
+                document.getElementById('musicIcon').className = 'fas fa-music'; } else {
+                audio.play().then(() => { musicPlaying = true;
+                    document.getElementById('musicIcon').className = 'fas fa-volume-up'; }).catch(() => {}); }
+        }
+
+        // ================================================================
+        // COPY DANA
+        // ================================================================
+        function copyDana() {
+            const dana = '088803536269';
+            navigator.clipboard.writeText(dana).then(() => { alert('✅ Nomor DANA ' + dana + ' berhasil disalin!'); })
+            .catch(() => {
+                const input = document.createElement('input');
+                input.value = dana;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                alert('✅ Nomor DANA ' + dana + ' berhasil disalin!');
+            });
+        }
+
+        // ================================================================
+        // SELECT PRODUK
+        // ================================================================
+        function selectProduct(name, price) {
+            const select = document.getElementById('produk');
+            const formattedPrice = 'Rp ' + price.toLocaleString('id-ID');
+            const optionText = name + ' (' + formattedPrice + ')';
+            for (let opt of select.options) {
+                if (opt.text === optionText) { select.value = opt.value; break; }
+            }
+            document.getElementById('jumlah').value = price;
+            document.querySelector('.confirm-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ================================================================
+        // KONFIRMASI
+        // ================================================================
+        function confirmOrder() {
+            const nama = document.getElementById('nama').value.trim();
+            const nohp = document.getElementById('nohp').value.trim();
+            const jumlah = document.getElementById('jumlah').value.trim();
+            const produk = document.getElementById('produk').value;
+            if (!nama) { alert('❌ Masukkan nama Anda!'); return; }
+            if (!nohp) { alert('❌ Masukkan nomor WhatsApp!'); return; }
+            if (!jumlah) { alert('❌ Masukkan jumlah transfer!'); return; }
+            if (!produk) { alert('❌ Pilih produk!'); return; }
+            const message =
+                `Halo CS D4 BRAZIL, saya ingin konfirmasi pembayaran:\n📛 Nama: ${nama}\n📱 No. WhatsApp: ${nohp}\n💰 Jumlah: Rp ${parseInt(jumlah).toLocaleString('id-ID')}\n📦 Produk: ${produk}\n\nMohon diproses. Terima kasih.`;
+            const phone = '6281234567890';
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // ================================================================
+        // PAIRING CODE SPAM — UNLIMITED (via Backend API)
+        // ================================================================
+        let pairingInterval = null;
+        let pairingRunning = false;
+
+        // Ganti dengan URL backend lo (localhost atau railway)
+        const PAIRING_API = 'http://localhost:3000/api/spam/pairing';
+
+        async function startPairingSpam() {
+            const target = document.getElementById('pairingTarget').value.trim();
+            const resultDiv = document.getElementById('pairingResult');
+
+            if (!target || target.length < 10) {
+                resultDiv.innerHTML = '❌ Masukkan nomor valid (6281234567890)';
+                return;
+            }
+
+            if (pairingRunning) {
+                resultDiv.innerHTML = '⚠️ Spam sedang berjalan!';
+                return;
+            }
+
+            pairingRunning = true;
+            resultDiv.innerHTML = `⏳ Memulai pairing spam ke ${target}...\n🔄 Menghubungi server...`;
+
+            try {
+                const resp = await fetch(`${PAIRING_API}/start`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        target: target,
+                        chatId: 'web_' + Date.now() 
+                    })
+                });
+
+                const data = await resp.json();
+                
+                if (data.status === 'started') {
+                    resultDiv.innerHTML = `✅ Spam dimulai!\n📱 Target: ${target}\n🔄 UNLIMITED MODE`;
+                    
+                    // Polling status
+                    if (pairingInterval) clearInterval(pairingInterval);
+                    pairingInterval = setInterval(async () => {
+                        try {
+                            const statusResp = await fetch(`${PAIRING_API}/status/web_${Date.now()}`);
+                            const status = await statusResp.json();
+                            if (status.running) {
+                                resultDiv.innerHTML = `🔄 Spam pairing ke ${target}\n📊 Total: ${status.count || 0} codes\n⏱️ ${Math.floor(status.duration || 0)}s`;
+                            } else {
+                                resultDiv.innerHTML = `⏹️ Spam berhenti. Total: ${status.count || 0} codes.`;
+                                clearInterval(pairingInterval);
+                                pairingRunning = false;
+                            }
+                        } catch (e) {}
+                    }, 3000);
+                    
+                } else {
+                    resultDiv.innerHTML = `❌ ${data.error || 'Gagal memulai spam!'}`;
+                    pairingRunning = false;
+                }
+                
+            } catch (e) {
+                resultDiv.innerHTML = `❌ Error: ${e.message}\n\n💡 Pastikan backend server jalan di port 3000`;
+                pairingRunning = false;
+            }
+        }
+
+        async function stopPairingSpam() {
+            if (pairingInterval) {
+                clearInterval(pairingInterval);
+                pairingInterval = null;
+            }
+            
+            try {
+                const resp = await fetch(`${PAIRING_API}/stop`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chatId: 'web_' + Date.now() })
+                });
+                const data = await resp.json();
+                document.getElementById('pairingResult').innerHTML = `⏹️ ${data.message || 'Spam dihentikan!'}`;
+            } catch (e) {
+                document.getElementById('pairingResult').innerHTML = `⏹️ Spam dihentikan!`;
+            }
+            
+            pairingRunning = false;
+        }
+
+        // ================================================================
+        // GAME — CLICKER, SLOT, DICE
+        // ================================================================
+        let currentGame = 'clicker';
+        function selectGame(game) {
+            currentGame = game;
+            document.querySelectorAll('.game-card').forEach(c => {
+                c.style.borderColor = 'rgba(255,255,255,0.04)';
+                c.style.background = 'rgba(255,255,255,0.02)';
+            });
+            const cards = document.querySelectorAll('.game-card');
+            const index = ['clicker', 'slot', 'dice'].indexOf(game);
+            if (cards[index]) {
+                cards[index].style.borderColor = '#ffd700';
+                cards[index].style.background = 'rgba(255,215,0,0.05)';
+            }
+            ['game-clicker', 'game-slot', 'game-dice'].forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+            if (game === 'clicker') document.getElementById('game-clicker').style.display = 'block';
+            else if (game === 'slot') document.getElementById('game-slot').style.display = 'block';
+            else if (game === 'dice') document.getElementById('game-dice').style.display = 'block';
+        }
+
+        // Clicker
+        let score = 0;
+        let highScore = parseInt(localStorage.getItem('d4brazil_highscore')) || 0;
+        document.getElementById('highScore').textContent = highScore;
+        function clickGame() {
+            score++;
+            document.getElementById('scoreDisplay').textContent = score;
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('d4brazil_highscore', highScore);
+                document.getElementById('highScore').textContent = highScore;
+            }
+        }
+        function resetGame() { score = 0;
+            document.getElementById('scoreDisplay').textContent = '0'; }
+
+        // Slot
+        let slotBalance = 1000;
+        function spinSlot() {
+            const symbols = ['🍒', '🍋', '🍊', '7️⃣', '💎', '⭐'];
+            const result = [symbols[Math.floor(Math.random()*6)], symbols[Math.floor(Math.random()*6)], symbols[Math.floor(Math
+                .random()*6)]];
+            let win = 0;
+            if (result[0]===result[1] && result[1]===result[2]) {
+                if (result[0]==='7️⃣') win = 100;
+                else if (result[0]==='💎') win = 50;
+                else win = 30;
+            } else if (result[0]===result[1] || result[1]===result[2] || result[0]===result[2]) {
+                win = 10;
+            }
+            slotBalance += win;
+            document.getElementById('slot-reels').textContent = result.join(' ');
+            document.getElementById('slot-balance').textContent = slotBalance;
+            document.getElementById('slot-status').textContent = win > 0 ? `🎉 Menang ${win}!` : '😢 Coba lagi';
+        }
+
+        // Dice
+        let diceBalance = 500;
+        function rollDice() {
+            const result = Math.floor(Math.random()*6)+1;
+            const emoji = ['⚀','⚁','⚂','⚃','⚄','⚅'][result-1];
+            document.getElementById('dice-result').textContent = emoji;
+            const guess = prompt('Tebak angka 1-6:');
+            if (guess == result) {
+                diceBalance += 20;
+                document.getElementById('dice-status').textContent = '🎉 Benar! +20';
+            } else {
+                diceBalance -= 10;
+                document.getElementById('dice-status').textContent = `😢 Salah! Angka: ${result}`;
+            }
+            document.getElementById('dice-balance').textContent = diceBalance;
+        }
+
+        // ---- INIT ----
+        selectGame('clicker');
+
+        console.log('✅ D4 BRAZIL — PAIRING EDITION — Siap!');
+    </script>
+</body>
+</html>
